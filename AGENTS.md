@@ -47,7 +47,7 @@
 { "run": "const bot = await import('./tests/bot.js'); bot.play('keys'); null", "until": "state.done", "seconds": 120 }
 ```
 
-一首要一分多钟，不要留在 `tests/playtest.json` 里：用 `playtest` 工具时写成 `runs` 交给它；用命令行就临时写进去，弹完再删掉。
+一首要一分多钟，不要写进 `tests/playtest.json`，另写一个步骤文件，用 `wishplay playtest . --steps 步骤.json` 跑；用 `playtest` 工具时写成 `runs` 交给它。
 
 自动玩家看 `window.__GAME__.state()` 里接下来的雨滴，到点真的按键或点屏幕。它能装作弹得不好：`bot.play('touch', { error: 40, spread: 15, miss: 0.2 })` 是用手指弹，每次晚 40 毫秒、上下抖 15 毫秒、五滴里漏一滴。改了 `src/round.js` 以后，用几种水平各弹一遍，看成绩合不合理。现在是这样：
 

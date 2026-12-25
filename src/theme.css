@@ -120,7 +120,7 @@ dialog:not(#start) .song .name { font-size: 22px; }
 
 /* 横着拿的手机很矮：题目在左，选曲在右；面板放宽，内容排成两列；提示挪到左边，不挡雨滴 */
 @media (orientation: landscape) and (max-height: 480px) {
-  #say, #say.on { left: var(--left); width: 158px; padding: 6px 8px; transform: none; text-align: left; font-size: 14px; line-height: 1.5; }
+  #say { left: calc(var(--left) + 79px); width: 158px; padding: 6px 8px; text-align: left; font-size: 14px; line-height: 1.5; } /* 79 是宽的一半，转屏时不会从屏幕外面滑进来 */
   #start { grid-template-columns: minmax(200px, 1fr) minmax(300px, 1.35fr); align-content: center; align-items: center; gap: 24px; padding-block: 16px; }
   #start .song .name { height: auto; margin-bottom: 4px; font-size: 27px; writing-mode: horizontal-tb; }
   #start h1 { font-size: 72px; }
